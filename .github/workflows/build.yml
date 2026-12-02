@@ -27,7 +27,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Ejecutar pruebas
-        run: pytest -q
+        # Ejecutarlo como módulo garantiza que la raíz del proyecto esté en
+        # sys.path también en un runner recién creado.
+        run: python -m pytest -q
 
       - name: Crear ejecutable
         run: pyinstaller --clean --noconfirm Burnstop.spec
