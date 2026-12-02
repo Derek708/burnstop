@@ -145,4 +145,3 @@ Las ideas y correcciones son bienvenidas. Lee [CONTRIBUTING.md](CONTRIBUTING.md)
 ## Licencia
 
 Este proyecto usa la licencia MIT. Consulta [LICENSE](LICENSE).
-

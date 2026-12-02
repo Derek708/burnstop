@@ -1,0 +1,55 @@
+name: Tests and build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar pruebas
+        run: pytest -q
+
+      - name: Crear ejecutable
+        run: pyinstaller --clean --noconfirm Burnstop.spec
+
+      - name: Instalar Inno Setup
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: choco install innosetup --no-progress -y
+
+      - name: Crear instalador
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: iscc installer\Burnstop.iss
+
+      - name: Guardar ejecutable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Burnstop-Windows
+          path: dist/Burnstop.exe
+
+      - name: Adjuntar archivos a la Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Burnstop.exe
+            dist/Burnstop-Setup.exe

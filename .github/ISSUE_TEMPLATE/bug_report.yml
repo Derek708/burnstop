@@ -1,0 +1,22 @@
+name: Informar de un error
+description: Ayúdanos a corregir un problema de Burnstop
+title: "[Error] "
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: ¿Qué ocurrió?
+      description: Explica el problema con palabras sencillas.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Pasos para reproducirlo
+      description: Indica qué hiciste antes de que apareciera el problema.
+  - type: input
+    attributes:
+      label: Versión de Windows
+  - type: textarea
+    attributes:
+      label: Información adicional
+      description: No adjuntes tu base de datos si contiene información que no quieres compartir.

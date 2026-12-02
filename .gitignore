@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-tmp/
+.test-tmp*/
+.qa-data*/
+.qa-images/
+.venv/
+venv/
+build/
+dist/
+*.db
+*.db-wal
+*.db-shm
+*.log
+graphify-out/
+.git-upload/
